@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Pro App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f1e8;
+      --surface: rgba(255, 250, 243, 0.84);
+      --surface-strong: rgba(255, 248, 239, 0.96);
+      --text: #1f1a17;
+      --muted: #6f6256;
+      --line: rgba(84, 59, 41, 0.12);
+      --accent: #d4683d;
+      --accent-deep: #aa4827;
+      --accent-soft: rgba(212, 104, 61, 0.1);
+      --success: #1f6a35;
+      --shadow: 0 24px 64px rgba(78, 53, 31, 0.12);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Space Grotesk", sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(242, 187, 140, 0.42), transparent 26%),
+        radial-gradient(circle at 82% 10%, rgba(212, 104, 61, 0.18), transparent 22%),
+        linear-gradient(180deg, #fbf7f0 0%, #f6ecde 48%, #f8f2e9 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 28rem;
+      height: 28rem;
+      border-radius: 50%;
+      filter: blur(24px);
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      top: -8rem;
+      right: -6rem;
+      background: radial-gradient(circle, rgba(243, 178, 142, 0.62), transparent 65%);
+    }
+
+    body::after {
+      left: -8rem;
+      bottom: -10rem;
+      background: radial-gradient(circle, rgba(209, 126, 88, 0.28), transparent 60%);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 20px auto;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 36px;
+      background: rgba(255, 252, 247, 0.42);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 8px 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1f1a17, #4d3428);
+      color: #fff6ef;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      box-shadow: 0 14px 28px rgba(61, 33, 17, 0.18);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .brand-copy span {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--line);
+      background: rgba(255, 251, 246, 0.76);
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .nav-link:hover,
+    .primary-btn:hover,
+    .secondary-btn:hover,
+    .upload-label:hover {
+      transform: translateY(-2px);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      gap: 24px;
+      padding: 12px 8px 28px;
+      align-items: start;
+    }
+
+    .intro-copy {
+      padding-top: 12px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 247, 239, 0.88);
+      border: 1px solid rgba(212, 104, 61, 0.16);
+      color: var(--accent-deep);
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #f0a778);
+      box-shadow: 0 0 0 6px rgba(212, 104, 61, 0.12);
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.6rem);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      margin-bottom: 18px;
+      max-width: 10ch;
+    }
+
+    h1 em {
+      display: block;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-deep);
+    }
+
+    .intro-copy p {
+      max-width: 38rem;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1.04rem;
+    }
+
+    .status-card {
+      padding: 22px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(255, 250, 244, 0.94), rgba(251, 244, 235, 0.92));
+      border: 1px solid rgba(84, 59, 41, 0.08);
+      box-shadow: 0 20px 50px rgba(91, 55, 28, 0.1);
+    }
+
+    .status-card strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .status-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: #4f443a;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 0.92fr);
+      gap: 22px;
+      padding: 0 8px 8px;
+    }
+
+    .panel {
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 251, 246, 0.82);
+      border: 1px solid rgba(84, 59, 41, 0.09);
+      box-shadow: 0 18px 48px rgba(84, 56, 31, 0.08);
+    }
+
+    .panel h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .panel-copy {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .upload-zone {
+      position: relative;
+      padding: 28px;
+      border: 2px dashed rgba(212, 104, 61, 0.35);
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 247, 239, 0.88), rgba(255, 251, 246, 0.92)),
+        radial-gradient(circle at top, rgba(243, 178, 142, 0.12), transparent 55%);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .upload-zone::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      pointer-events: none;
+    }
+
+    .upload-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(212, 104, 61, 0.14), rgba(243, 178, 142, 0.22));
+      color: var(--accent-deep);
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .upload-zone h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .upload-zone p {
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 31rem;
+      margin: 0 auto 18px;
+    }
+
+    .upload-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .upload-label,
+    .primary-btn,
+    .secondary-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      cursor: pointer;
+    }
+
+    .upload-label,
+    .primary-btn {
+      color: #fff8f3;
+      background: linear-gradient(135deg, var(--accent) 0%, #bc5129 100%);
+      box-shadow: 0 16px 30px rgba(187, 83, 42, 0.2);
+      border: none;
+    }
+
+    .secondary-btn {
+      color: var(--text);
+      background: rgba(255, 251, 246, 0.82);
+      border: 1px solid var(--line);
+    }
+
+    #resumeFile {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .upload-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .upload-meta strong {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .builder-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.92rem;
+      color: #4d4339;
+      font-weight: 500;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(84, 59, 41, 0.12);
+      background: var(--surface-strong);
+      font: inherit;
+      color: var(--text);
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: rgba(212, 104, 61, 0.52);
+      box-shadow: 0 0 0 4px rgba(212, 104, 61, 0.12);
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .tips {
+      display: grid;
+      gap: 14px;
+    }
+
+    .tip {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 248, 239, 0.82);
+      border: 1px solid rgba(84, 59, 41, 0.08);
+    }
+
+    .tip strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    .tip p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 28px 8px 6px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .intro,
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(calc(100% - 18px), var(--max-width));
+        padding: 14px;
+        border-radius: 28px;
+        margin: 10px auto;
+      }
+
+      header,
+      footer,
+      .field-grid {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .upload-actions,
+      .upload-label,
+      .primary-btn,
+      .secondary-btn,
+      .nav-link {
+        width: 100%;
+      }
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #d4683d, #bc5129);
+      color: #fff;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 600;
+      cursor: pointer;
+
+      box-shadow: 0 10px 24px rgba(212, 104, 61, 0.35);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(212, 104, 61, 0.45);
+    }
+
+    .btn.primary:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 14px rgba(212, 104, 61, 0.3);
+    }
+
+    .btn.primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+      );
+      transform: skewX(-20deg);
+      transition: 0.6s;
+    }
+
+    .btn.primary:hover::after {
+      left: 130%;
+    }
+
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <a class="brand">
+        <div class="brand-mark">RP</div>
+        <div class="brand-copy">
+          <strong>Resume Pro</strong>
+          <span>Upload a draft or build one from scratch</span>
+        </div>
+      </a>
+    </header>
+
+    <section class="intro">
+      <div class="intro-copy">
+        <div class="eyebrow">Two ways to get started</div>
+        <h1>Bring your resume <em>or build a better one.</em></h1>
+        <p>
+          Upload your current file to improve it, or start a fresh resume with the builder below.
+          This page gives people both paths right away, which makes the button from the landing page feel useful instead of unfinished.
+        </p>
+      </div>
+
+      <aside class="status-card">
+        <strong>Best flow for most people</strong>
+        <p>Upload an existing resume if you have one. If not, fill in a few basics and start shaping a cleaner first draft.</p>
+        <div class="pill-row">
+          <span class="pill">Upload PDF or DOCX</span>
+          <span class="pill">Paste experience</span>
+          <span class="pill">Choose target role</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="workspace">
+  <div class="panel">
+    <h2>Upload Your Resume</h2>
+    <p class="panel-copy">
+      Drop in the resume you already have and use it as the starting point.
+    </p>
+
+    <!-- ✅ FORM START -->
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+
+      <div class="upload-zone">
+        <div class="upload-icon">+</div>
+        <h3>Upload a file</h3>
+        <p>PDF, DOC, DOCX, or TXT supported.</p>
+
+        <div class="upload-actions">
+          <label class="upload-label" for="resumeFile">Choose Resume File</label>
+          <a class="secondary-btn" href="#builder">Make One Instead</a>
+        </div>
+
+        <!-- ✅ IMPORTANT: name="file" -->
+        <input
+          id="resumeFile"
+          name="file"
+          type="file"
+          accept=".pdf,.doc,.docx,.txt"
+          required
+        >
+
+        <div class="upload-meta" id="fileStatus">
+          No file selected yet.
+        </div>
+      </div>
+
+      <!-- ✅ SUBMIT BUTTON -->
+      <button type="submit" class="btn primary" style="margin-top: 16px;">
+        Upload & Generate Resume
+      </button>
+
+    </form>
+    <!-- ✅ FORM END -->
+
+  </div>
+
+  <aside class="tips">
+    <div class="tip">
+      <strong>What to upload</strong>
+      <p>Use your latest version even if it feels rough.</p>
+    </div>
+    <div class="tip">
+      <strong>What happens next</strong>
+      <p>We extract and improve your content automatically.</p>
+    </div>
+    <div class="tip">
+      <strong>No resume yet?</strong>
+      <p>Use the builder below to create one from scratch.</p>
+    </div>
+  </aside>
+</section>
+    <section class="workspace" id="builder" style="padding-top: 22px;">
+      <div class="panel">
+        <h2>Make a Resume</h2>
+        <p class="panel-copy">Start from scratch with a few basics, then keep building from there.</p>
+
+        <form class="builder-form" action="/builder" method="POST">
+          <div class="field-grid">
+            <div class="field">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" name="name" type="text" placeholder="Jordan Lee">
+            </div>
+            <div class="field">
+              <label for="targetRole">Target Role</label>
+              <input id="targetRole" name="field" type="text" placeholder="Product Designer">
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" name="email" placeholder="jordan@example.com">
+            </div>
+            <div class="field">
+              <label for="experienceLevel">Experience Level</label>
+              <select id="experienceLevel" name="experience">
+                <option>Entry Level</option>
+                <option>Mid Level</option>
+                <option>Senior Level</option>
+                <option>Manager</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="summary">Professional Summary</label>
+            <textarea id="summary" name="summary"placeholder="Write a short summary of what you do best, what industries you know, and the kind of impact you create."></textarea>
+          </div>
+          <div class="field">
+            <label for="projects">Projects</label>
+            <textarea id="projects" name="projects"placeholder="List your projects"></textarea>
+          </div>
+
+
+          <div class="field">
+            <label for="skills">Skills</label>
+            <input id="skills" type="text" name="skills" placeholder="Figma, UX Research, Prototyping, Product Strategy">
+          </div>
+
+          <div class="upload-actions" style="justify-content: flex-start; margin-bottom: 0;">
+            <button class="primary-btn" type="submit">Start My Resume</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="tips">
+        <div class="tip">
+          <strong>Good summaries are specific</strong>
+          <p>Try to mention your role, your years of experience, and the kind of problems you solve well.</p>
+        </div>
+        <div class="tip">
+          <strong>Use wins, not only tasks</strong>
+          <p>Strong resumes show outcomes like revenue, efficiency, conversion, retention, launches, or team impact.</p>
+        </div>
+        <div class="tip">
+          <strong>Tailor later if needed</strong>
+          <p>You do not need the perfect version on the first pass. A strong draft is enough to start improving.</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <span>© 2026 Resume Pro</span>
+      <span>Built to help you upload, refine, or create your resume faster.</span>
+    </footer>
+  </main>
+
+  <script>
+    const resumeFile = document.getElementById("resumeFile");
+    const fileStatus = document.getElementById("fileStatus");
+
+    resumeFile.addEventListener("change", () => {
+      if (resumeFile.files && resumeFile.files[0]) {
+        fileStatus.innerHTML = "<strong>Selected:</strong> " + resumeFile.files[0].name;
+      } else {
+        fileStatus.textContent = "No file selected yet.";
+      }
+    });
+  </script>
+</body>
+</html>
+

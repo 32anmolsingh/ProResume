@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Resume</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SAME FONTS -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7f1e8;
+      --surface: rgba(255, 250, 243, 0.84);
+      --text: #1f1a17;
+      --muted: #6f6256;
+      --line: rgba(84, 59, 41, 0.12);
+      --accent: #d4683d;
+      --shadow: 0 24px 64px rgba(78, 53, 31, 0.12);
+      --radius-xl: 32px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Space Grotesk", sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(242, 187, 140, 0.42), transparent 26%),
+        linear-gradient(180deg, #fbf7f0 0%, #f6ecde 100%);
+      color: var(--text);
+    }
+
+    .shell {
+      width: min(calc(100% - 32px), 1100px);
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 32px;
+      background: rgba(255, 252, 247, 0.6);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1f1a17, #4d3428);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      border: 1px solid var(--line);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: white;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+    }
+
+    .resume-preview {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .resume-preview img {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 16px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 14px;
+      border-radius: 999px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--accent), #bc5129);
+      color: white;
+    }
+
+    .secondary {
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .tip {
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="shell">
+    <header>
+      <a class="brand" href="index.html">
+        <div class="brand-mark">RP</div>
+        <strong>Resume Pro</strong>
+      </a>
+      <a class="nav-link" href="index.html">Back Home</a>
+    </header>
+
+    <h1>Your Resume is Ready</h1>
+    <p class="subtitle">Download it, tweak it, or generate another version.</p>
+
+    <section class="workspace">
+
+      <!-- LEFT: RESUME IMAGE -->
+      <div class="resume-preview">
+        <!-- 🔥 REPLACE THIS WITH YOUR GENERATED IMAGE -->
+       <img src="{{ url_for('static', filename='images/resume.png') }}" alt="resume">
+      </div>
+
+      <!-- RIGHT: ACTIONS -->
+     <!-- RIGHT: ACTIONS -->
+<div class="actions">
+
+  <!-- New text area for extra input -->
+  <form action="/add" method="POST">
+  <label for="extraFeatures" style="font-weight: 500; margin-bottom: 8px;">
+    Add extra features or notes:
+  </label>
+
+  <textarea
+    id="extraFeatures"
+    name="extraFeatures"
+    placeholder="E.g., highlight leadership, add certifications, adjust color theme..."
+    style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--line); margin-bottom:12px; font-family: inherit; min-height:100px;">
+  </textarea>
+
+  <button class="btn primary" type="submit">Change</button>
+</form>
+  <a href="{{ url_for('static', filename='images/resume.png') }}" download class="btn primary">
+    Download Resume
+  </a>
+
+  <div class="tip">
+    💡 Tip: Tailor your resume for each job by adjusting your summary and highlights.
+  </div>
+
+</div>
+    </section>
+  </main>
+
+</body>
+</html>
